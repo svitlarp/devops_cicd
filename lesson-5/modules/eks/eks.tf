@@ -1,7 +1,17 @@
-# Creating EKS-кластера
+resource "aws_eks_addon" "metrics_server" {
+  cluster_name = aws_eks_cluster.lesson7_eks.name
+  addon_name = "metrics-server
 
+  tags = {
+    Name = var.eks_cluster_name
+  }
+  
+  depends_on = [aws_eks_node_group.lesson7_node_gr]
+}
+
+# Creating EKS-кластера
 resource "aws_eks_cluster" "lesson7_eks" {
-  name = var.eks_cluster_name
+  name = var.eks_cluster_name  
 
   access_config {
     authentication_mode = "API"  # Автентифікація через API
@@ -15,6 +25,10 @@ resource "aws_eks_cluster" "lesson7_eks" {
     endpoint_private_access = true   # Включає приватний доступ до API-сервера
     endpoint_public_access  = true   # Включає публічний доступ до API-сервера
     subnet_ids = var.subnet_ids
+  }
+
+  tags = {
+    Name = var.eks_cluster_name
   }
 
   # Ensure that IAM Role permissions are created before and deleted

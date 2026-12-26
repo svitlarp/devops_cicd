@@ -93,14 +93,3 @@ output "rt_private_eks_c_id" {
   description = "The ID of route table eks c"
   value       = aws_route_table.private_eks_c.id
 }
-
-# Security Groups
-output "sg_alb" {
-  description = "The ID security group ALB"
-  value       = aws_security_group.alb.id
-}
-
-output "sg_eks" {
-  description = "The ID security group eks"
-  value       = aws_security_group.eks.id
-}

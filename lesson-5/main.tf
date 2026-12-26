@@ -64,10 +64,6 @@ module "vpc" {
   # Route Tables
   rt_public_alb_cidr  = var.rt_public_alb_cidr
   rt_private_eks_cidr = var.rt_private_eks_cidr
-
-  # Security Groups
-  sg_alb = var.sg_alb
-  sg_eks = var.sg_eks
 }
 
 # Connecting ECR module

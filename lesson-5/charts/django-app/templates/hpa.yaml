@@ -7,12 +7,12 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: {{ .Release.Name }}-deployment
-  minReplicas: 2
-  maxReplicas: 6
+  minReplicas: {{ .Values.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.autoscaling.maxReplicas }}
   metrics:
     - type: Resource
       resource:
         name: cpu
         target:
           type: Utilization
-          averageUtilization: 70   # utilization of the pods in the scaling target at 60%.
+          averageUtilization: {{ .Values.autoscaling.cpuUtilization }}   # utilization of the pods in the scaling target at 60%.

@@ -1,7 +1,7 @@
 # image defins the docker image for the Django Application
 image:
 # image.repository is the container registry path to the Django image
-  repository: your-registry/your-django-image
+  repository: 932333195667.dkr.ecr.eu-north-1.amazonaws.com/lesson-5-ecr
   # repository: 123456789.dkr.ecr.eu-central-1.amazonaws.com/django-app
   # image.tag is the version tag of the Django image to deploy
   tag: "1.0.0"
@@ -18,6 +18,15 @@ service:
   # service.targetPort is the container port that traffic is forwared to
   targetPort: 8000
 
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6
+  cpuUtilization: 70
+
+config:
+  DEBUG: "False"
+  ALLOWED_HOSTS: "*"
+
 # ingress defines optional Ingress configuration for the application
 ingress:
   # ingress.enabled controls whether an Ingress resource is created
@@ -33,5 +42,3 @@ postgres:
   db: "djangodb"
   # postgres.user is the database username for the PostgreSQL db
   user: "django"
-  # postgres.passwd is the password for the PostgreSQL database user
-  passwd: "your-password"

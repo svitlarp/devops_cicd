@@ -1,6 +1,8 @@
 
 resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
+  enable_dns_support = true
+  enable_dns_hostnames = true
 
   tags = {
     Name = var.vpc_name
@@ -16,6 +18,7 @@ resource "aws_subnet" "alb_a" {
 
   tags = {
     Name = var.subnet_alb_a_name
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -27,6 +30,7 @@ resource "aws_subnet" "alb_b" {
 
   tags = {
     Name = var.subnet_alb_b_name
+    "kubernetes.io/role/elb" = "1" 
   }
 }
 
@@ -38,6 +42,7 @@ resource "aws_subnet" "alb_c" {
 
   tags = {
     Name = var.subnet_alb_c_name
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -49,6 +54,7 @@ resource "aws_subnet" "eks_a" {
 
   tags = {
     Name = var.subnet_eks_a_name
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
@@ -60,6 +66,7 @@ resource "aws_subnet" "eks_b" {
 
   tags = {
     Name = var.subnet_eks_b_name
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
@@ -71,6 +78,7 @@ resource "aws_subnet" "eks_c" {
 
   tags = {
     Name = var.subnet_eks_c_name
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 

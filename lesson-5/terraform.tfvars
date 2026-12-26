@@ -14,7 +14,7 @@ subnet_alb_b_name = "subnet-public-alb-1b"
 subnet_alb_b_cidr = "10.0.2.0/24"
 subnet_alb_b_az   = "eu-north-1b"
 
-subnet_alb_c_name = "subnet-public-alb-1b"
+subnet_alb_c_name = "subnet-public-alb-1c"
 subnet_alb_c_cidr = "10.0.3.0/24"
 subnet_alb_c_az   = "eu-north-1c"
 
@@ -42,10 +42,6 @@ nat_eks_c_name = "nat-private-eks-c"
 # route tables 
 rt_public_alb_cidr  = "0.0.0.0/0"
 rt_private_eks_cidr = "0.0.0.0/0"
-
-# security group
-sg_alb = "lesson-5-sg-alb"
-sg_eks = "lesson-5-sg-eks"
 
 # ECR
 ecr_name = "lesson-5-ecr"

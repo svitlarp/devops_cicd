@@ -40,3 +40,6 @@ output "eks_node_group_iam_role_name" {
   value       = module.eks.eks_node_group_iam_role_name
 }
 
+output "eks_cluster_endpoint" {
+  value = module.eks.eks_cluster_endpoint
+}

@@ -5,7 +5,6 @@ metadata:
   labels:
     app: {{ .Release.Name }}
 spec:
-  replicas: 2
   selector:
     matchLabels:
       app: {{ .Release.Name }}
@@ -19,7 +18,7 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
-            - containerPort: {{ .Values.service.port }}
+            - containerPort: {{ .Values.service.targetPort }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-configmap
@@ -30,16 +29,3 @@ spec:
               cpu: "250m"
             limits:
               cpu: "500m"
-
-
-          env:
-            - name: MONGO_INITDB_ROOT_USERNAME
-              valueFrom: 
-                secretKeyRef:
-                  name: djangoapp-secret
-                  key: mongo-root-username
-            - name: MONGO_INITDB_ROOT_PASSWORD
-              valueFrom: 
-                secretKeyRef:
-                  name: djangoapp-secret
-                  key: mongo-root-password
