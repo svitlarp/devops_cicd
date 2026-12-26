@@ -145,18 +145,6 @@ variable "rt_private_eks_cidr" {
   description = "CIDR block for Route Table eks"
 }
 
-
-# security group
-variable "sg_alb" {
-  type        = string
-  description = "Security Group for Application Load Balancer"
-}
-
-variable "sg_eks" {
-  type        = string
-  description = "Security Group for Elascic Container Service"
-}
-
 # ECR
 variable "ecr_name" {
   type        = string

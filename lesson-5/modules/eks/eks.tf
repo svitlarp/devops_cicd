@@ -1,6 +1,6 @@
 resource "aws_eks_addon" "metrics_server" {
   cluster_name = aws_eks_cluster.lesson7_eks.name
-  addon_name = "metrics-server
+  addon_name = "metrics-server"
 
   tags = {
     Name = var.eks_cluster_name
@@ -45,14 +45,9 @@ resource "aws_iam_role" "lesson7_cluster" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action = [
-          "sts:AssumeRole",
-          "sts:TagSession"
-        ]
+        Action = ["sts:AssumeRole", "sts:TagSession"]
         Effect = "Allow"
-        Principal = {
-          Service = "eks.amazonaws.com"
-        }
+        Principal = { Service = "eks.amazonaws.com" }
       },
     ]
   })

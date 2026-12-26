@@ -1,4 +1,4 @@
-locals = {
+locals {
   node_policies = [
     "AmazonEKSWorkerNodePolicy",
     "AmazonEKS_CNI_Policy",
