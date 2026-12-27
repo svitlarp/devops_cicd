@@ -1,6 +1,8 @@
 ## Terraform structure for the infrastructure on AWS 
 
-#### [DEMO video of created AWS recources ](https://youtu.be/.....)
+#### [DEMO video of creating AWS recources ](https://youtu.be/VfFXVMQiF-g)
+#### [DEMO video of created AWS recources ](https://youtu.be/F4WBQ0TyA6Q)
+
 
 This code creates:
 - S3 + DynamoDB: Terraform state storage and locking
