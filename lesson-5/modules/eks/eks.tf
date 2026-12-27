@@ -1,30 +1,30 @@
 resource "aws_eks_addon" "metrics_server" {
   cluster_name = aws_eks_cluster.lesson7_eks.name
-  addon_name = "metrics-server"
+  addon_name   = "metrics-server"
 
   tags = {
     Name = var.eks_cluster_name
   }
-  
+
   depends_on = [aws_eks_node_group.lesson7_node_gr]
 }
 
 # Creating EKS-кластера
 resource "aws_eks_cluster" "lesson7_eks" {
-  name = var.eks_cluster_name  
+  name = var.eks_cluster_name
 
   access_config {
-    authentication_mode = "API"  # Автентифікація через API
-    bootstrap_cluster_creator_admin_permissions = true   # Надає адміністративні права користувачу, який створив кластер
+    authentication_mode                         = "API" # Автентифікація через API
+    bootstrap_cluster_creator_admin_permissions = true  # Надає адміністративні права користувачу, який створив кластер
   }
 
   role_arn = aws_iam_role.lesson7_cluster.arn
   version  = "1.36"
 
   vpc_config {
-    endpoint_private_access = true   # Включає приватний доступ до API-сервера
-    endpoint_public_access  = true   # Включає публічний доступ до API-сервера
-    subnet_ids = var.subnet_ids
+    endpoint_private_access = true # Включає приватний доступ до API-сервера
+    endpoint_public_access  = true # Включає публічний доступ до API-сервера
+    subnet_ids              = var.subnet_ids
   }
 
   tags = {
@@ -45,8 +45,8 @@ resource "aws_iam_role" "lesson7_cluster" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action = ["sts:AssumeRole", "sts:TagSession"]
-        Effect = "Allow"
+        Action    = ["sts:AssumeRole", "sts:TagSession"]
+        Effect    = "Allow"
         Principal = { Service = "eks.amazonaws.com" }
       },
     ]

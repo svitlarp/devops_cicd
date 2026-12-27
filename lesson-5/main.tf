@@ -74,10 +74,10 @@ module "ecr" {
 
 # Connecting EKS module
 module "eks" {
-  source   = "./modules/eks"
-  eks_cluster_name = var.eks_cluster_name
-  eks_cluster_iam_role_name = var.eks_cluster_iam_role_name
-  eks_node_group_name = var.eks_node_group_name
+  source                       = "./modules/eks"
+  eks_cluster_name             = var.eks_cluster_name
+  eks_cluster_iam_role_name    = var.eks_cluster_iam_role_name
+  eks_node_group_name          = var.eks_node_group_name
   eks_node_group_iam_role_name = var.eks_node_group_iam_role_name
 
   subnet_ids = [

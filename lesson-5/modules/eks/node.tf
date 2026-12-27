@@ -7,16 +7,16 @@ locals {
 }
 
 resource "aws_iam_role_policy_attachment" "node" {
-  for_each = toset(local.node_policies)
+  for_each   = toset(local.node_policies)
   policy_arn = "arn:aws:iam::aws:policy/${each.value}"
-  role = aws_iam_role.lesson7_node_gr_iam_role.name
+  role       = aws_iam_role.lesson7_node_gr_iam_role.name
 }
 
 resource "aws_eks_node_group" "lesson7_node_gr" {
-  cluster_name    = aws_eks_cluster.lesson7_eks.name 
-  node_group_name = var.eks_node_group_name 
+  cluster_name    = aws_eks_cluster.lesson7_eks.name
+  node_group_name = var.eks_node_group_name
   node_role_arn   = aws_iam_role.lesson7_node_gr_iam_role.arn
-  subnet_ids = var.subnet_ids
+  subnet_ids      = var.subnet_ids
 
   scaling_config {
     desired_size = 2
@@ -34,7 +34,7 @@ resource "aws_eks_node_group" "lesson7_node_gr" {
 }
 
 resource "aws_iam_role" "lesson7_node_gr_iam_role" {
-  name = var.eks_node_group_iam_role_name  
+  name = var.eks_node_group_iam_role_name
 
   assume_role_policy = jsonencode({
     Statement = [{

@@ -1,12 +1,12 @@
 # EKS cluster
 output "eks_cluster_name" {
-    description = "The Name of EKS Cluster"
-    value = aws_eks_cluster.lesson7_eks.name
+  description = "The Name of EKS Cluster"
+  value       = aws_eks_cluster.lesson7_eks.name
 }
 
 output "eks_cluster_id" {
-    description = "The Name of EKS Cluster"
-    value = aws_eks_cluster.lesson7_eks.cluster_id
+  description = "The Name of EKS Cluster"
+  value       = aws_eks_cluster.lesson7_eks.cluster_id
 }
 
 output "eks_cluster_endpoint" {
@@ -14,13 +14,13 @@ output "eks_cluster_endpoint" {
 }
 
 output "eks_cluster_iam_role_name" {
-    description = "The Name of EKS IAM Role"
-    value = aws_iam_role.lesson7_cluster.name
+  description = "The Name of EKS IAM Role"
+  value       = aws_iam_role.lesson7_cluster.name
 }
 
 output "eks_cluster_iam_role_id" {
-    description = "The ID of EKS IAM Role"
-    value = aws_iam_role.lesson7_cluster.unique_id
+  description = "The ID of EKS IAM Role"
+  value       = aws_iam_role.lesson7_cluster.unique_id
 }
 
 

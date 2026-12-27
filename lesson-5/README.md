@@ -1,6 +1,6 @@
 ## Terraform structure for the infrastructure on AWS 
 
-#### [DEMO video of created AWS recources ](https://youtu.be/tX-mx7Qiyds)
+#### [DEMO video of created AWS recources ](https://youtu.be/.....)
 
 This code creates:
 - S3 + DynamoDB: Terraform state storage and locking
@@ -9,7 +9,7 @@ This code creates:
 - EKS: cluster with a managed node group and metrics-server
 - Helm chart charts/django-app: Deployment, LoadBalancer Service, ConfigMap, Secret, HPA (2-6 pods, CPU 70%)
 
-
+## 1. Create infrastructure
 To apply:
 ```
 $ terraform init
@@ -34,6 +34,19 @@ terraform {
 
 ```bash
 terraform init -migrate-state
+```
+### About PostgreSQL Credentials Configuration
+Since the Django application uses a PostgreSQL database, the database connection credentials are configured in the Helm chart's **values.yaml** file for deployment to AWS EKS.
+The PostgreSQL password  is configured separately from the default Helm values in the **values-secret.yaml** file. 
+Before installing the Helm chart, you must provide the PostgreSQL password in the following format:
+
+postgres:
+  passwd: "your-postgres-passwd"
+
+The password is wrapped by Helm's **required** function in templates/secret.yaml. If the password is missing or empty, Helm stops template rendering and displays an error message. The values-secret.yaml file must be explicitly provided using the -f flag as:
+
+```
+helm install django-app ./charts/django-app -f ./charts/django-app/values-secret.yaml
 ```
 
 ## 2. Connect to the cluster

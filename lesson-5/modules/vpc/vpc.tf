@@ -1,7 +1,7 @@
 
 resource "aws_vpc" "main" {
-  cidr_block = var.vpc_cidr
-  enable_dns_support = true
+  cidr_block           = var.vpc_cidr
+  enable_dns_support   = true
   enable_dns_hostnames = true
 
   tags = {
@@ -17,7 +17,7 @@ resource "aws_subnet" "alb_a" {
   availability_zone = var.subnet_alb_a_az
 
   tags = {
-    Name = var.subnet_alb_a_name
+    Name                     = var.subnet_alb_a_name
     "kubernetes.io/role/elb" = "1"
   }
 }
@@ -29,8 +29,8 @@ resource "aws_subnet" "alb_b" {
   availability_zone = var.subnet_alb_b_az
 
   tags = {
-    Name = var.subnet_alb_b_name
-    "kubernetes.io/role/elb" = "1" 
+    Name                     = var.subnet_alb_b_name
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -41,7 +41,7 @@ resource "aws_subnet" "alb_c" {
   availability_zone = var.subnet_alb_c_az
 
   tags = {
-    Name = var.subnet_alb_c_name
+    Name                     = var.subnet_alb_c_name
     "kubernetes.io/role/elb" = "1"
   }
 }
@@ -53,7 +53,7 @@ resource "aws_subnet" "eks_a" {
   availability_zone = var.subnet_eks_a_az
 
   tags = {
-    Name = var.subnet_eks_a_name
+    Name                              = var.subnet_eks_a_name
     "kubernetes.io/role/internal-elb" = "1"
   }
 }
@@ -65,7 +65,7 @@ resource "aws_subnet" "eks_b" {
   availability_zone = var.subnet_eks_b_az
 
   tags = {
-    Name = var.subnet_eks_b_name
+    Name                              = var.subnet_eks_b_name
     "kubernetes.io/role/internal-elb" = "1"
   }
 }
@@ -77,7 +77,7 @@ resource "aws_subnet" "eks_c" {
   availability_zone = var.subnet_eks_c_az
 
   tags = {
-    Name = var.subnet_eks_c_name
+    Name                              = var.subnet_eks_c_name
     "kubernetes.io/role/internal-elb" = "1"
   }
 }
