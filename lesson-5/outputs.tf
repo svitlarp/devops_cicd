@@ -43,3 +43,12 @@ output "eks_node_group_iam_role_name" {
 output "eks_cluster_endpoint" {
   value = module.eks.eks_cluster_endpoint
 }
+
+# Jenkins
+output "jenkins_release" {
+  value = module.jenkins.jenkins_release_name
+}
+
+output "jenkins_namespace" {
+  value = module.jenkins.jenkins_namespace
+}
